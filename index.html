@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埔心里鄰長觀摩活動 - 宜蘭太平山、翠峰湖、鳳梨屋二日遊</title>
+    <style>
+        :root {
+            --primary-color: #1c4d3a; /* 深綠色主題 */
+            --accent-color: #d4ac0d;  /* 黃金/黃色點綴 */
+            --bg-color: #f2f4f4;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --danger-color: #f1948a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* 搜尋區塊 */
+        .search-container {
+            background: var(--card-bg);
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #ccd1d1;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(28,77,58,0.2);
+        }
+
+        .search-box button {
+            padding: 0.8rem 1.8rem;
+            background-color: #7f8c8d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .search-box button.btn-search {
+            background-color: var(--primary-color);
+        }
+
+        .search-box button:hover {
+            opacity: 0.9;
+        }
+
+        /* 分頁標籤頁樣式 */
+        .tabs-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.9rem 0.5rem;
+            background: white;
+            border: 1px solid #d5dbdb;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #5d6d7e;
+            text-align: center;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: #f8f9f9;
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* 內容面板控制 */
+        .tab-panel {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* 提醒橫幅 */
+        .alert-banner {
+            background-color: #fadbd8;
+            border: 1px solid #f5b7b1;
+            color: #c0392b;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-top: 1.5rem;
+        }
+
+        /* 表格共用樣式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #d5dbdb;
+            padding: 12px;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9fbfb;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .highlight-time {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        /* 遊覽車座位表樣式 */
+        .bus-layout {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f4f6f6;
+            padding: 20px;
+            border-radius: 20px 20px 10px 10px;
+            border: 2px solid #bdc3c7;
+        }
+
+        .bus-front {
+            text-align: center;
+            font-weight: bold;
+            background: #d5dbdb;
+            padding: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .bus-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 0.4fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .bus-row.back-row {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .seat {
+            background: #fff;
+            border: 1px solid #bdc3c7;
+            padding: 12px 2px;
+            text-align: center;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            min-height: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: inset 0 -3px 0 #eaeded;
+        }
+
+        .seat.label-node {
+            background: #eaeded;
+            border-color: #d5dbdb;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #7f8c8d;
+            box-shadow: none;
+        }
+
+        .seat.empty-space {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .seat-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* 房間表網格佈局 */
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .room-card {
+            border: 1px solid #d5dbdb;
+            border-radius: 6px;
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .room-header {
+            background-color: #ebf5fb;
+            padding: 8px;
+            font-weight: bold;
+            text-align: center;
+            color: #2980b9;
+            border-bottom: 1px solid #d5dbdb;
+            font-size: 1.1rem;
+        }
+
+        .room-body {
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: #34495e;
+        }
+
+        /* 彈出視窗 (Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .result-title {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #ebf5fb;
+            padding-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .result-item {
+            font-size: 1.1rem;
+            margin: 12px 0;
+            padding: 10px;
+            background: #fdfefe;
+            border: 1px solid #eaeded;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-label {
+            font-weight: bold;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .result-value {
+            color: #111;
+            font-weight: bold;
+        }
+
+        .no-result {
+            color: #c0392b;
+        }
+
+        /* 手機 RWD 響應式優化 */
+        @media (max-width: 600px) {
+            .tabs-container { gap: 5px; }
+            .tab-btn { font-size: 0.9rem; padding: 0.7rem 0.3rem; }
+            .tab-panel { padding: 1rem; }
+            .seat { font-size: 0.8rem; min-height: 42px; }
+            th, td { padding: 8px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>埔心里鄰長觀摩活動</h1>
+        <p>宜蘭太平山、翠峰湖、鳳梨屋二日遊</p>
+        <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.8;">出發日期：115年5月29日、30日</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 全局搜尋功能 -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="點此輸入名字，快速查座位、房號、桌次...">
+                <button class="btn-search" onclick="searchMember()">搜尋</button>
+                <button onclick="clearSearch()">清除</button>
+            </div>
+        </div>
+
+        <!-- 切換分頁標籤按鈕 -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab(event, 'day1')">第一天行程</button>
+            <button class="tab-btn" onclick="switchTab(event, 'day2')">第二天行程</button>
+            <button class="tab-btn" onclick="switchTab(event, 'bus')">遊覽車座位</button>
+            <button class="tab-btn" onclick="switchTab(event, 'restaurant')">餐廳桌次</button>
+            <button class="tab-btn" onclick="switchTab(event, 'rooms')">房間號碼</button>
+        </div>
+
+        <!-- ================= 分頁1: 第一天行程 ================= -->
+        <div id="day1" class="tab-panel active">
+            <h3 style="margin-bottom: 10px; color: var(--primary-color);">⏰ 5/29(五) 各站上車地點與出發時間</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">順序</th>
+                        <th style="width: 45%;">上車地點</th>
+                        <th style="width: 35%;">出發時間</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>1</b></td>
+                        <td class="text-left" style="color: #16a085; font-weight: bold;">土地公廟</td>
+                        <td class="highlight-time">06 : 05 出發</td>
+                    </tr>
+                    <tr>
+                        <td><b>2</b></td>
+                        <td class="text-left" style="color: #2980b9; font-weight: bold;">埔心國小</td>
+                        <td class="highlight-time">06 : 10 出發</td>
+                    </tr>
+                    <tr>
+                        <td><b>3</b></td>
+                        <td class="text-left" style="font-weight: bold;">大埔心站牌</td>
+                        <td class="highlight-time">06 : 15 出發</td>
+                    </tr>
+                    <tr>
+                        <td><b>4</b></td>
+                        <td class="text-left" style="color: #e67e22; font-weight: bold;">埔心里辦公室</td>
+                        <td class="highlight-time">06 : 25 出發</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert-banner">
+                👕 💡 重要提醒：第一天（5/29）請穿著團體服！
+            </div>
+
+            <h3 style="margin-top: 25px; margin-bottom: 10px; color: var(--primary-color);">詳細行程內容</h3>
+            <p style="color: #555; text-align: justify;">
+                06:25 里辦公室出發 → 國道風光歡樂歌唱或精選影片欣賞 → 頭城休息站 → 英士休息站（換搭接駁專車）→ <b>見晴懷古步道</b>（漫步新闢1.3公里人車分道，沉浸在幽靜的高山舊鐵道氛圍中，步行約20-25分鐘）→ <b>翠峰湖</b>（海拔1840公尺，探訪台灣最大的高山湖泊，欣賞薄霧繚繞的極致美景）→ 山上享用美味便當 → <b>太平山國家森林遊樂區</b>（自由漫步森林浴，吸收滿滿芬多精與陰離子。註：欲搭乘蹦蹦車之團員需至現場排隊購票，每人限購10張，視現場車票狀況決定是否搭乘）→ 下山沿途風光 → 傍晚入住：<b>英仕山莊</b>（享用在地風味晚餐、晚間卡拉OK歡唱，並特別招待精緻宵夜點心）。
+            </p>
+        </div>
+
+        <!-- ================= 分頁2: 第二天行程 ================= -->
+        <div id="day2" class="tab-panel">
+            <h3 style="margin-bottom: 12px; color: var(--primary-color);">📅 5/30(六) 第二天行程規劃</h3>
+            <p style="color: #555; text-align: justify;">
+                晨喚起床 → 飯店1F餐廳享用自助式精緻早餐 → 08:00 準時開車出發 → <b>九寮溪自然步道</b>（慢活森呼吸，沿溪流平緩健行，欣賞雪山山脈沖刷而下的清澈溪水與自然生態）→ <b>鳳梨屋水上莊園</b>（宜蘭最熱門的夢幻水上度假園區，漫步網美瀑布、水上鞦韆及各項精緻園景，享受悠閒的午後時光）→ 享用蘭陽特色午餐宴席 → 宜蘭在地特產伴手禮採購 → 帶著滿滿的收穫與美好回憶踏上歸途 → 預計傍晚平安返抵埔心。
+            </p>
+            <div class="alert-banner" style="background-color: #e8f8f5; border: 1px solid #a3e4d7; color: #16a085;">
+                🧳 溫馨提示：退房時請再次檢查隨身行李，並確認均已帶上遊覽車。
+            </div>
+        </div>
+
+        <!-- ================= 分頁3: 遊覽車座位 ================= -->
+        <div id="bus" class="tab-panel">
+            <h3 style="text-align: center; margin-bottom: 15px; color: var(--primary-color);">遊覽車座位配置圖</h3>
+            <div class="bus-layout">
+                <div class="bus-front">▲ 車頭 (駕駛員 / 領隊) ▲</div>
+                
+                <div class="bus-row">
+                    <div class="seat label-node">駕駛員</div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat label-node">領隊</div>
+                    <div class="seat label-node">前門</div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">呂燕玉</span></div>
+                    <div class="seat"><span class="seat-name">劉玉田</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">盧宜芳</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">李傳培</span></div>
+                    <div class="seat"><span class="seat-name">賴金桂</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">盧宜芳</span></div>
+                    <div class="seat"><span class="seat-name">游源隆</span></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">郭秋雪</span></div>
+                    <div class="seat"><span class="seat-name">戴美菊</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">沈原祿</span></div>
+                    <div class="seat"><span class="seat-name">沈睿恩</span></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">李玉貴</span></div>
+                    <div class="seat"><span class="seat-name">呂學修</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">李碧雲</span></div>
+                    <div class="seat"><span class="seat-name">郭秀霞</span></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">游素月</span></div>
+                    <div class="seat"><span class="seat-name">廖又賢</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">黃慧俊</span></div>
+                    <div class="seat"><span class="seat-name">李政村</span></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat label-node">安全門</div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat label-node">後門</div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">王文亮</span></div>
+                    <div class="seat"><span class="seat-name">鄭淑娟</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat empty-space"></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">游宏鈞</span></div>
+                    <div class="seat"><span class="seat-name">黃家羚</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">張舟輕</span></div>
+                    <div class="seat"><span class="seat-name">陳正則</span></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">游獲廣</span></div>
+                    <div class="seat"><span class="seat-name">詹翠翠</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">張遠福</span></div>
+                    <div class="seat"><span class="seat-name">傅新媚</span></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">李應章</span></div>
+                    <div class="seat"><span class="seat-name">簡松勇</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">李政益</span></div>
+                    <div class="seat"><span class="seat-name">王富美</span></div>
+                </div>
+
+                <div class="bus-row">
+                    <div class="seat"><span class="seat-name">倪惠英</span></div>
+                    <div class="seat"><span class="seat-name">呂雅築</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">游源和</span></div>
+                    <div class="seat"><span class="seat-name">邱明瑞</span></div>
+                </div>
+
+                <div class="bus-row back-row">
+                    <div class="seat"><span class="seat-name">毛瑜琳</span></div>
+                    <div class="seat"><span class="seat-name">李鳳玉</span></div>
+                    <div class="seat empty-space"></div>
+                    <div class="seat"><span class="seat-name">胡玉蓮</span></div>
+                    <div class="seat"><span class="seat-name">蔡美足</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 分頁4: 餐廳桌次 ================= -->
+        <div id="restaurant" class="tab-panel">
+            <h3 style="margin-bottom: 12px; color: var(--primary-color);">🍽️ 聯誼餐會桌次名單</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">桌次</th>
+                        <th style="width: 80%;">團員名單</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>第一桌</b></td>
+                        <td class="text-left">游源隆、盧宜芳、張舟輕、陳正則、張遠福、傅新媚、王文亮、鄭淑娟、簡松勇</td>
+                    </tr>
+                    <tr>
+                        <td><b>第二桌</b></td>
+                        <td class="text-left">李傳培、賴矜桂、李政村、黃慧俊、李玉貴、呂學修、李政益、王富美、沈原祿、沈睿恩<br><span style="color:#e67e22; font-size:0.85rem; font-weight:bold;">🥗 素食：呂燕玉</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>第三桌</b></td>
+                        <td class="text-left">倪惠英、呂雅築、李應章、游素月、廖又賢、劉玉田、李碧雲、郭秀霞、郭秋雪、戴美菊</td>
+                    </tr>
+                    <tr>
+                        <td><b>第四桌</b></td>
+                        <td class="text-left">游源和、邱明瑞、游獲廣、詹翠翠、游宏鈞、黃家羚、蔡美足、胡玉蓮、李鳳玉、毛瑜琳</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ================= 分頁5: 房間號碼 ================= -->
+        <div id="rooms" class="tab-panel">
+            <h3 style="margin-bottom: 5px; color: var(--primary-color);">🏨 住宿房間表 (全棟皆為二人房)</h3>
+            <p style="font-size:0.9rem; color:#7f8c8d; margin-bottom:15px;">飯店全館禁菸 / 房號可直撥</p>
+            
+            <div class="room-grid">
+                <div class="room-card"><div class="room-header">房號 101</div><div class="room-body">李政益<br>王富美</div></div>
+                <div class="room-card"><div class="room-header">房號 102</div><div class="room-body">簡松勇<br>李應章</div></div>
+                <div class="room-card"><div class="room-header">房號 103</div><div class="room-body">游源隆<br>盧宜芳</div></div>
+                <div class="room-card"><div class="room-header">房號 105</div><div class="room-body">游源和<br>邱明瑞</div></div>
+                <div class="room-card"><div class="room-header">房號 106</div><div class="room-body">蔡美足<br>胡玉蓮</div></div>
+                <div class="room-card"><div class="room-header">房號 107</div><div class="room-body">李鳳玉<br>毛瑜琳</div></div>
+                <div class="room-card"><div class="room-header">房號 108</div><div class="room-body">李傳培<br>賴金桂</div></div>
+                <div class="room-card"><div class="room-header">房號 109</div><div class="room-body">李政村<br>黃慧俊</div></div>
+                <div class="room-card"><div class="room-header">房號 110</div><div class="room-body">沈原祿<br>沈睿恩</div></div>
+                <div class="room-card"><div class="room-header">房號 111</div><div class="room-body">張舟輕<br>陳正則</div></div>
+                <div class="room-card"><div class="room-header">房號 112</div><div class="room-body">倪惠英<br>呂雅築</div></div>
+                <div class="room-card"><div class="room-header">房號 113</div><div class="room-body">李碧雲<br>郭秀霞</div></div>
+                <div class="room-card"><div class="room-header">房號 115</div><div class="room-body">張遠福<br>傅新媚</div></div>
+                <div class="room-card"><div class="room-header">房號 116</div><div class="room-body">郭秋雪<br>戴美菊</div></div>
+                <div class="room-card"><div class="room-header">房號 117</div><div class="room-body">游素月<br>廖又賢</div></div>
+                <div class="room-card"><div class="room-header">房號 118</div><div class="room-body">王文亮<br>鄭淑娟</div></div>
+                <div class="room-card"><div class="room-header">房號 301</div><div class="room-body">游宏鈞<br>黃家羚</div></div>
+                <div class="room-card"><div class="room-header">房號 302</div><div class="room-body">游獲廣<br>詹翠翠</div></div>
+                <div class="room-card"><div class="room-header">房號 303</div><div class="room-body">李玉貴<br>呂學修</div></div>
+                <div class="room-card"><div class="room-header">房號 305</div><div class="room-body">呂燕玉<br>劉玉田</div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 搜尋結果小視窗 (Modal Lightbox) -->
+    <div class="modal-overlay" id="searchModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // 切換分頁標籤邏輯
+        function switchTab(evt, panelId) {
+            const panels = document.getElementsByClassName('tab-panel');
+            for (let i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('active');
+            }
+            const tabs = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            document.getElementById(panelId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // 精準無誤的關聯資料庫 (所有姓名皆採全名對照)
+        const memberDatabase = [
+            { name: "游源隆", seat: "右側第3排窗位", table: "第一桌", room: "103 號房 (二人房)" },
+            { name: "盧宜芳", seat: "右側第3排走道 / 第2排窗位", table: "第一桌", room: "103 號房 (二人房)" },
+            { name: "張舟輕", seat: "右側第8排走道位", table: "第一桌", room: "111 號房 (二人房)" },
+            { name: "陳正則", seat: "右側第8排窗位", table: "第一桌", room: "111 號房 (二人房)" },
+            { name: "張遠福", seat: "右側第9排走道位", table: "第一桌", room: "115 號房 (二人房)" },
+            { name: "傅新媚", seat: "右側第9排窗位", table: "第一桌", room: "115 號房 (二人房)" },
+            { name: "王文亮", seat: "左側第7排窗位", table: "第一桌", room: "118 號房 (二人房)" },
+            { name: "鄭淑娟", seat: "左側第7排走道位", table: "第一桌", room: "118 號房 (二人房)" },
+            { name: "簡松勇", seat: "左側第10排走道位", table: "第一桌", room: "102 號房 (二人房)" },
+            { name: "李傳培", seat: "左側第3排窗位", table: "第二桌", room: "108 號房 (二人房)" },
+            { name: "賴金桂", seat: "左側第3排走道位", table: "第二桌", room: "108 號房 (二人房)" },
+            { name: "李政村", seat: "右側第6排窗位", table: "第二桌", room: "109 號房 (二人房)" },
+            { name: "黃慧俊", seat: "右側第6排走道位", table: "第二桌", room: "109 號房 (二人房)" },
+            { name: "李玉貴", seat: "左側第5排窗位", table: "第二桌", room: "303 號房 (二人房)" },
+            { name: "呂學修", seat: "左側第5排走道位", table: "第二桌", room: "303 號房 (二人房)" },
+            { name: "呂燕玉", seat: "左側第1排走道位", table: "第二桌 (素食)", room: "305 號房 (二人房)" },
+            { name: "劉玉田", seat: "左側第1排窗位", table: "第二桌", room: "305 號房 (二人房)" },
+            { name: "沈原祿", seat: "右側第4排走道位", table: "第二桌", room: "110 號房 (二人房)" },
+            { name: "沈睿恩", seat: "右側第4排窗位", table: "第二桌", room: "110 號房 (二人房)" },
+            { name: "李政益", seat: "右側第10排走道位", table: "第二桌", room: "101 號房 (二人房)" },
+            { name: "王富美", seat: "右側第10排窗位", table: "第二桌", room: "101 號房 (二人房)" },
+            { name: "倪惠英", seat: "左側第11排窗位", table: "第三桌", room: "112 號房 (二人房)" },
+            { name: "呂雅築", seat: "左側第11排走道位", table: "第三桌", room: "112 號房 (二人房)" },
+            { name: "李應章", seat: "左側第10排窗位", table: "第三桌", room: "102 號房 (二人房)" },
+            { name: "游素月", seat: "左側第6排窗位", table: "第三桌", room: "117 號房 (二人房)" },
+            { name: "廖又賢", seat: "左側第6排走道位", table: "第三桌", room: "117 號房 (二人房)" },
+            { name: "李碧雲", seat: "右側第5排走道位", table: "第三桌", room: "113 號房 (二人房)" },
+            { name: "郭秀霞", seat: "右側第5排窗位", table: "第三桌", room: "113 號房 (二人房)" },
+            { name: "郭秋雪", seat: "左側第4排窗位", table: "第三桌", room: "116 號房 (二人房)" },
+            { name: "戴美菊", seat: "左側第4排走道位", table: "第三桌", room: "116 號房 (二人房)" },
+            { name: "游源和", seat: "右側第11排走道位", table: "第四桌", room: "105 號房 (二人房)" },
+            { name: "邱明瑞", seat: "右側第11排窗位", table: "第四桌", room: "105 號房 (二人房)" },
+            { name: "游獲廣", seat: "左側第9排走道位", table: "第四桌", room: "302 號房 (二人房)" },
+            { name: "詹翠翠", seat: "左側第9排窗位", table: "第四桌", room: "302 號房 (二人房)" },
+            { name: "游宏鈞", seat: "左側第8排窗位", table: "第四桌", room: "301 號房 (二人房)" },
+            { name: "黃家羚", seat: "左側第8排走道位", table: "第四桌", room: "301 號房 (二人房)" },
+            { name: "蔡美足", seat: "最後一排右側窗位", table: "第四桌", room: "106 號房 (二人房)" },
+            { name: "胡玉蓮", seat: "最後一排右側走道位", table: "第四桌", room: "106 號房 (二人房)" },
+            { name: "李鳳玉", seat: "最後一排左側走道位", table: "第四桌", room: "107 號房 (二人房)" },
+            { name: "毛瑜琳", seat: "最後一排left側窗位", table: "第四桌", room: "107 號房 (二人房)" }
+        ];
+
+        // 搜尋核心
+        function searchMember() {
+            const input = document.getElementById('searchInput').value.trim();
+            const modal = document.getElementById('searchModal');
+            const modalBody = document.getElementById('modalBody');
+
+            if (input === "") {
+                alert("請輸入要查詢的完整姓名");
+                return;
+            }
+
+            // 支援姓名的一部分模糊比對
+            const results = memberDatabase.filter(m => m.name.includes(input));
+
+            if (results.length > 0) {
+                let html = '';
+                results.forEach(m => {
+                    html += `
+                        <div class="result-title">名單對照結果：${m.name}</div>
+                        <div class="result-item">
+                            <span class="result-label">遊覽車座位</span>
+                            <span class="result-value">${m.seat}</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">餐廳桌次</span>
+                            <span class="result-value">${m.table}</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">入住房間號碼</span>
+                            <span class="result-value" style="color: #2980b9;">${m.room}</span>
+                        </div>
+                        <hr style="border:0; border-top: 1px dashed #ddd; margin: 15px 0;">
+                    `;
+                });
+                modalBody.innerHTML = html;
+            } else {
+                modalBody.innerHTML = `
+                    <div class="result-title no-result">查無此團員資訊</div>
+                    <p style="color:#7f8c8d; font-size:0.95rem;">請確認輸入的漢字是否正確。例如輸入「游源隆」或「倪惠英」進行快速比對。</p>
+                `;
+            }
+
+            modal.classList.add('active');
+        }
+
+        // 清除搜尋內容
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            closeModal();
+        }
+
+        // 關閉 Modal 小視窗
+        function closeModal() {
+            document.getElementById('searchModal').classList.remove('active');
+        }
+
+        // 點擊背景空白處關閉視窗
+        window.onclick = function(event) {
+            const modal = document.getElementById('searchModal');
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // 鍵盤 Enter 鍵直發搜尋
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchMember();
+            }
+        });
+    </script>
+</body>
+</html>
